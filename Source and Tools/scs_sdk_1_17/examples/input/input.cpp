@@ -166,7 +166,7 @@ SCSAPI_RESULT input_event_callback(scs_input_event_t *const event_info, const sc
 	// Did we process all events for this frame?
 
 	if (device.next_reported_input >= (AXIS_COUNT + BUTTON_COUNT)) {
-		return SCS_RESULT_not_found;
+		return SCS_RESULT_NOT_FOUND;
 	}
 
 	// Generate events for individual inputs. If the number of inputs is small,
@@ -199,7 +199,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	const scs_input_init_params_v100_t *const version_params = static_cast<const scs_input_init_params_v100_t *>(params);
 	if (! init_log()) {
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to initialize the log file");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Check application version. Note that this example uses fairly basic features which are likely to be supported
@@ -279,7 +279,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 		// cleared automatically so we can simply exit.
 
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to register device");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	return SCS_RESULT_OK;

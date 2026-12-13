@@ -248,7 +248,7 @@ SCSAPI_VOID telemetry_configuration(const scs_event_t event, const void *const e
 
 	// Extract the value we are interested in.
 
-	const scs_named_value_t *const cabin_position = find_attribute(*info, SCS_TELEMETRY_CONFIG_ATTRIBUTE_cabin_position, SCS_U32_NIL, SCS_VALUE_TYPE_fvector);
+	const scs_named_value_t *const cabin_position = find_attribute(*info, SCS_TELEMETRY_CONFIG_ATTRIBUTE_cabin_position, SCS_U32_NIL, SCS_VALUE_TYPE_FVECTOR);
 	if (cabin_position) {
 		telemetry.cabin_position = cabin_position->value.value_fvector;
 	}
@@ -258,7 +258,7 @@ SCSAPI_VOID telemetry_configuration(const scs_event_t event, const void *const e
 		telemetry.cabin_position.x = telemetry.cabin_position.y = telemetry.cabin_position.z = 0.0f;
 	}
 
-	const scs_named_value_t *const head_position = find_attribute(*info, SCS_TELEMETRY_CONFIG_ATTRIBUTE_head_position, SCS_U32_NIL, SCS_VALUE_TYPE_fvector);
+	const scs_named_value_t *const head_position = find_attribute(*info, SCS_TELEMETRY_CONFIG_ATTRIBUTE_head_position, SCS_U32_NIL, SCS_VALUE_TYPE_FVECTOR);
 	if (head_position) {
 		telemetry.head_position = head_position->value.value_fvector;
 	}
@@ -274,7 +274,7 @@ SCSAPI_VOID telemetry_store_fplacement(const scs_string_t name, const scs_u32_t 
 {
 	assert(context);
 	assert(value);
-	assert(value->type == SCS_VALUE_TYPE_fplacement);
+	assert(value->type == SCS_VALUE_TYPE_FPLACEMENT);
 	scs_value_fplacement_t *const placement = static_cast<scs_value_fplacement_t *>(context);
 	*placement = value->value_fplacement;
 }
@@ -283,7 +283,7 @@ SCSAPI_VOID telemetry_store_dplacement(const scs_string_t name, const scs_u32_t 
 {
 	assert(context);
 	assert(value);
-	assert(value->type == SCS_VALUE_TYPE_dplacement);
+	assert(value->type == SCS_VALUE_TYPE_DPLACEMENT);
 	scs_value_dplacement_t *const placement = static_cast<scs_value_dplacement_t *>(context);
 	*placement = value->value_dplacement;
 }
@@ -304,7 +304,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	const scs_telemetry_init_params_v100_t *const version_params = static_cast<const scs_telemetry_init_params_v100_t *>(params);
 	if (! init_log()) {
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to initialize the log file");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Check application version. Note that this example uses fairly basic channels which are likely to be supported
@@ -367,17 +367,17 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 		// cleared automatically so we can simply exit.
 
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to register event callbacks");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Register for channels. The channel might be missing if the game does not support
-	// it (SCS_RESULT_not_found) or if does not support the requested type
-	// (SCS_RESULT_unsupported_type). For purpose of this example we ignore the failues
+	// it (SCS_RESULT_NOT_FOUND) or if does not support the requested type
+	// (SCS_RESULT_UNSUPPORTED_TYPE). For purpose of this example we ignore the failues
 	// so the unsupported channels will remain at theirs default value.
 
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_world_placement, SCS_U32_NIL, SCS_VALUE_TYPE_dplacement, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_dplacement, &telemetry.truck_placement);
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_cabin_offset, SCS_U32_NIL, SCS_VALUE_TYPE_fplacement, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_fplacement, &telemetry.cabin_offset);
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_head_offset , SCS_U32_NIL, SCS_VALUE_TYPE_fplacement, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_fplacement, &telemetry.head_offset);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_world_placement, SCS_U32_NIL, SCS_VALUE_TYPE_DPLACEMENT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_dplacement, &telemetry.truck_placement);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_cabin_offset, SCS_U32_NIL, SCS_VALUE_TYPE_FPLACEMENT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_fplacement, &telemetry.cabin_offset);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_head_offset , SCS_U32_NIL, SCS_VALUE_TYPE_FPLACEMENT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_fplacement, &telemetry.head_offset);
 
 	game_log = version_params->common.log;
 

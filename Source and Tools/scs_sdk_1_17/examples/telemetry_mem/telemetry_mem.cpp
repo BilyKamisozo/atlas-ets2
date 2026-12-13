@@ -209,7 +209,7 @@ SCSAPI_VOID telemetry_store_orientation(const scs_string_t name, const scs_u32_t
 	scs_value_euler_t *const storage = static_cast<scs_value_euler_t *>(context);
 
 	if (value) {
-		assert(value->type == SCS_VALUE_TYPE_euler);
+		assert(value->type == SCS_VALUE_TYPE_EULER);
 		*storage = value->value_euler;
 	}
 	else {
@@ -231,7 +231,7 @@ SCSAPI_VOID telemetry_store_fvector(const scs_string_t name, const scs_u32_t ind
 	scs_value_fvector_t *const storage = static_cast<scs_value_fvector_t *>(context);
 
 	if (value) {
-		assert(value->type == SCS_VALUE_TYPE_fvector);
+		assert(value->type == SCS_VALUE_TYPE_FVECTOR);
 		*storage = value->value_fvector;
 	}
 	else {
@@ -253,7 +253,7 @@ SCSAPI_VOID telemetry_store_dplacement(const scs_string_t name, const scs_u32_t 
 	scs_value_dplacement_t *const storage = static_cast<scs_value_dplacement_t *>(context);
 
 	if (value) {
-		assert(value->type == SCS_VALUE_TYPE_dplacement);
+		assert(value->type == SCS_VALUE_TYPE_DPLACEMENT);
 		*storage = value->value_dplacement;
 	}
 	else {
@@ -405,7 +405,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 
 		log_line(SCS_LOG_TYPE_error, "Unable to register event callbacks");
 		game_log = NULL;
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Initialize the shared memory.
@@ -413,12 +413,12 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	if (! initialize_shared_memory()) {
 		log_line(SCS_LOG_TYPE_error, "Unable to initialize shared memory");
 		game_log = NULL;
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Register all changes we are interested in. Note that some wheel-related channels will be initialized when we
-	// receive a configuration event. The channel might be missing if the game does not support it (SCS_RESULT_not_found)
-	// or if does not support the requested type (SCS_RESULT_unsupported_type). For purpose of this example we ignore
+	// receive a configuration event. The channel might be missing if the game does not support it (SCS_RESULT_NOT_FOUND)
+	// or if does not support the requested type (SCS_RESULT_UNSUPPORTED_TYPE). For purpose of this example we ignore
 	// the failures so the unsupported channels will remain at theirs default value.
 
 #define register_channel(name, index, type, field) version_params->register_for_channel(SCS_TELEMETRY_##name, index, SCS_VALUE_TYPE_##type, SCS_TELEMETRY_CHANNEL_FLAG_no_value, telemetry_store_##type, &shared_memory->field);

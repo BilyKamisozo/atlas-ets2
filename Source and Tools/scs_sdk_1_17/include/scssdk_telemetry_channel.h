@@ -75,7 +75,7 @@ typedef SCSAPI_VOID_FPTR(scs_telemetry_channel_callback_t)(const scs_string_t na
  *
  * @param name Name of channel to register to.
  * @param index Index of entry for array-like channels. Set to SCS_U32_NIL for normal channels.
- * @param type Desired type of the value. Only some types are supported (see documentation of specific channel). If the channel can not be returned using that type a SCS_RESULT_unsupported_type will be returned.
+ * @param type Desired type of the value. Only some types are supported (see documentation of specific channel). If the channel can not be returned using that type a SCS_RESULT_UNSUPPORTED_TYPE will be returned.
  * @param flags Flags controlling delivery of the channel.
  * @param callback Callback to register.
  * @param context Context value passed to the callback.

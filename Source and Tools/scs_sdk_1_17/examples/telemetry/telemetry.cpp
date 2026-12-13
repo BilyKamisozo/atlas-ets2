@@ -225,7 +225,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				log_line("u32 = %u", static_cast<unsigned>(current->value.value_u32.value));
 				break;
 			}
-			case SCS_VALUE_TYPE_s64: {
+			case SCS_VALUE_TYPE_S64: {
 				log_line("s64 = %" SCS_PF_S64, current->value.value_s64.value);
 				break;
 			}
@@ -241,7 +241,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				log_line("double = %f", current->value.value_double.value);
 				break;
 			}
-			case SCS_VALUE_TYPE_fvector: {
+			case SCS_VALUE_TYPE_FVECTOR: {
 				log_line(
 					"fvector = (%f,%f,%f)",
 					current->value.value_fvector.x,
@@ -250,7 +250,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				);
 				break;
 			}
-			case SCS_VALUE_TYPE_dvector: {
+			case SCS_VALUE_TYPE_DVECTOR: {
 				log_line(
 					"dvector = (%f,%f,%f)",
 					current->value.value_dvector.x,
@@ -259,7 +259,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				);
 				break;
 			}
-			case SCS_VALUE_TYPE_euler: {
+			case SCS_VALUE_TYPE_EULER: {
 				log_line(
 					"euler = h:%f p:%f r:%f",
 					current->value.value_euler.heading * 360.0f,
@@ -268,7 +268,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				);
 				break;
 			}
-			case SCS_VALUE_TYPE_fplacement: {
+			case SCS_VALUE_TYPE_FPLACEMENT: {
 				log_line(
 					"fplacement = (%f,%f,%f) h:%f p:%f r:%f",
 					current->value.value_fplacement.position.x,
@@ -280,7 +280,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				);
 				break;
 			}
-			case SCS_VALUE_TYPE_dplacement: {
+			case SCS_VALUE_TYPE_DPLACEMENT: {
 				log_line(
 					"dplacement = (%f,%f,%f) h:%f p:%f r:%f",
 					current->value.value_dplacement.position.x,
@@ -292,7 +292,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				);
 				break;
 			}
-			case SCS_VALUE_TYPE_string: {
+			case SCS_VALUE_TYPE_STRING: {
 				log_line("string = %s", current->value.value_string.value);
 				break;
 			}
@@ -344,7 +344,7 @@ SCSAPI_VOID telemetry_store_orientation(const scs_string_t name, const scs_u32_t
 	}
 
 	assert(value);
-	assert(value->type == SCS_VALUE_TYPE_euler);
+	assert(value->type == SCS_VALUE_TYPE_EULER);
 	state->orientation_available = true;
 	state->heading = value->value_euler.heading * 360.0f;
 	state->pitch = value->value_euler.pitch * 360.0f;
@@ -389,7 +389,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	const scs_telemetry_init_params_v101_t *const version_params = static_cast<const scs_telemetry_init_params_v101_t *>(params);
 	if (! init_log()) {
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to initialize the log file");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Check application version. Note that this example uses fairly basic channels which are likely to be supported
@@ -452,7 +452,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 		// cleared automatically so we can simply exit.
 
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to register event callbacks");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	// Register for the configuration info. As this example only prints the retrieved
@@ -465,11 +465,11 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	version_params->register_for_event(SCS_TELEMETRY_EVENT_gameplay, telemetry_gameplay_event, NULL);
 
 	// Register for channels. The channel might be missing if the game does not support
-	// it (SCS_RESULT_not_found) or if does not support the requested type
-	// (SCS_RESULT_unsupported_type). For purpose of this example we ignore the failues
+	// it (SCS_RESULT_NOT_FOUND) or if does not support the requested type
+	// (SCS_RESULT_UNSUPPORTED_TYPE). For purpose of this example we ignore the failues
 	// so the unsupported channels will remain at theirs default value.
 
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_world_placement, SCS_U32_NIL, SCS_VALUE_TYPE_euler, SCS_TELEMETRY_CHANNEL_FLAG_no_value, telemetry_store_orientation, &telemetry);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_world_placement, SCS_U32_NIL, SCS_VALUE_TYPE_EULER, SCS_TELEMETRY_CHANNEL_FLAG_no_value, telemetry_store_orientation, &telemetry);
 	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_speed, SCS_U32_NIL, SCS_VALUE_TYPE_FLOAT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.speed);
 	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_engine_rpm, SCS_U32_NIL, SCS_VALUE_TYPE_FLOAT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.rpm);
 	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_engine_gear, SCS_U32_NIL, SCS_VALUE_TYPE_s32, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_s32, &telemetry.gear);

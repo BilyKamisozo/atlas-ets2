@@ -18,14 +18,14 @@ const scs_value_type_t SCS_VALUE_TYPE_u32               = 3;
 const scs_value_type_t SCS_VALUE_TYPE_u64               = 4;
 const scs_value_type_t SCS_VALUE_TYPE_FLOAT             = 5;
 const scs_value_type_t SCS_VALUE_TYPE_DOUBLE            = 6;
-const scs_value_type_t SCS_VALUE_TYPE_fvector           = 7;
-const scs_value_type_t SCS_VALUE_TYPE_dvector           = 8;
-const scs_value_type_t SCS_VALUE_TYPE_euler             = 9;
-const scs_value_type_t SCS_VALUE_TYPE_fplacement        = 10;
-const scs_value_type_t SCS_VALUE_TYPE_dplacement        = 11;
-const scs_value_type_t SCS_VALUE_TYPE_string            = 12;
-const scs_value_type_t SCS_VALUE_TYPE_s64               = 13;
-const scs_value_type_t SCS_VALUE_TYPE_LAST              = SCS_VALUE_TYPE_s64;
+const scs_value_type_t SCS_VALUE_TYPE_FVECTOR           = 7;
+const scs_value_type_t SCS_VALUE_TYPE_DVECTOR           = 8;
+const scs_value_type_t SCS_VALUE_TYPE_EULER             = 9;
+const scs_value_type_t SCS_VALUE_TYPE_FPLACEMENT        = 10;
+const scs_value_type_t SCS_VALUE_TYPE_DPLACEMENT        = 11;
+const scs_value_type_t SCS_VALUE_TYPE_STRING            = 12;
+const scs_value_type_t SCS_VALUE_TYPE_S64               = 13;
+const scs_value_type_t SCS_VALUE_TYPE_LAST              = SCS_VALUE_TYPE_S64;
 
 /**
  * @name Simple data types.

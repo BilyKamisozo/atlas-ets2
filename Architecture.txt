@@ -1,0 +1,13 @@
+src/
+├── lib.rs              # déclarations de modules uniquement
+├── sdk/                # traduction du SDK, miroir des headers C
+│   ├── mod.rs          # ré-exporte tout sous sdk::*
+│   ├── base.rs         # = scssdk.h
+│   ├── value.rs        # = scssdk_value.h
+│   └── telemetry.rs    # = scssdk_telemetry.h + scssdk_telemetry_channel.h
+├── log.rs              # logging (fichier + log du jeu)
+├── telemetry/          # NOTRE logique métier télémétrie
+│   ├── mod.rs
+│   ├── state.rs        # état partagé du camion
+│   └── channels.rs     # enregistrement des canaux + callbacks
+└── plugin.rs           # les 2 fonctions exportées, rien d'autre

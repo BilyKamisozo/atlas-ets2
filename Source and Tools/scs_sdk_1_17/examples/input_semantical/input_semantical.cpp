@@ -32,7 +32,7 @@
 SCSAPI_RESULT input_event_callback(scs_input_event_t *const event_info, const scs_u32_t flags, const scs_context_t UNUSED(context))
 {
 	if ((flags & SCS_INPUT_EVENT_CALLBACK_FLAG_first_in_frame) == 0) {
-		return SCS_RESULT_not_found;
+		return SCS_RESULT_NOT_FOUND;
 	}
 
 	event_info->input_index = 0;
@@ -73,7 +73,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 
 	if (version_params->register_device(&device_info) != SCS_RESULT_OK) {
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to register device");
-		return SCS_RESULT_generic_error;
+		return SCS_RESULT_GENERIC_ERROR;
 	}
 
 	return SCS_RESULT_OK;
