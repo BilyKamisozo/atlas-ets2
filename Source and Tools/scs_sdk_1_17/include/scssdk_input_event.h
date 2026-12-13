@@ -53,10 +53,10 @@ const scs_u32_t SCS_INPUT_EVENT_CALLBACK_FLAG_first_after_activation    = 0x0000
  * This function is called on the main thread and must be quick. In each frame where the
  * device is active, this function will be called repeatedly until it returns SCS_RESULT_not_found.
  *
- * @param[out] event_info Store the event info here. Ignored if the function returns anything other than SCS_RESULT_ok.
+ * @param[out] event_info Store the event info here. Ignored if the function returns anything other than SCS_RESULT_OK.
  * @param flags Combination of relevant SCS_INPUT_EVENT_CALLBACK_FLAG_* flags.
  * @param context Context information passed during device registration.
- * @return SCS_RESULT_ok when event was retrieved, SCS_RESULT_not_found when there was no event. Any other value
+ * @return SCS_RESULT_OK when event was retrieved, SCS_RESULT_not_found when there was no event. Any other value
  *         will disconnect the device and prevent future related callbacks.
  */
 typedef SCSAPI_RESULT_FPTR(scs_input_event_callback_t)(scs_input_event_t *const event_info, const scs_u32_t flags, const scs_context_t context);

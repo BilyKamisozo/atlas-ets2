@@ -215,7 +215,7 @@ typedef SCSAPI_VOID_FPTR(scs_telemetry_event_callback_t)(const scs_event_t event
  * @param event Event to register for.
  * @param callback Callback to register.
  * @param context Context value passed to the callback.
- * @return SCS_RESULT_ok on successful registration. Error code otherwise.
+ * @return SCS_RESULT_OK on successful registration. Error code otherwise.
  */
 typedef SCSAPI_RESULT_FPTR(scs_telemetry_register_for_event_t)(const scs_event_t event, const scs_telemetry_event_callback_t callback, const scs_context_t context);
 
@@ -228,7 +228,7 @@ typedef SCSAPI_RESULT_FPTR(scs_telemetry_register_for_event_t)(const scs_event_t
  * be unregistered automatically.
  *
  * @param event Event to unregister from.
- * @return SCS_RESULT_ok on successful unregistration. Error code otherwise.
+ * @return SCS_RESULT_OK on successful unregistration. Error code otherwise.
  */
 typedef SCSAPI_RESULT_FPTR(scs_telemetry_unregister_from_event_t)(const scs_event_t event);
 

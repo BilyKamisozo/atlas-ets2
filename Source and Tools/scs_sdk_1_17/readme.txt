@@ -32,7 +32,7 @@ If more than one API is provided by a plugin, the order in which theirs initiali
 
 ========== Versioning ==========
 
-To provide compatibility with the future changes of the API there is a version negotiation mechanism. The API initialization function in the plugin is provided with suggested version of the API. If it returns SCS_RESULT_unsupported, the game will try next lower version it supports until the initialization succeeds, fails with other return code or until the game runs out of supported API versions.
+To provide compatibility with the future changes of the API there is a version negotiation mechanism. The API initialization function in the plugin is provided with suggested version of the API. If it returns SCS_RESULT_UNSUPPORTED, the game will try next lower version it supports until the initialization succeeds, fails with other return code or until the game runs out of supported API versions.
 
 The API version number is composed from major and minor components. Major version is increased when there is incompatible change. The minor version is increased when there is a backwards compatible change (e.g. addition of event or value type if it does not change the layout of the scs_value_t structure for existing types).
 

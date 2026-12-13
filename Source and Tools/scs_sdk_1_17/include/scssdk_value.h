@@ -12,12 +12,12 @@ SCSSDK_HEADER
 
 typedef scs_u32_t scs_value_type_t;
 const scs_value_type_t SCS_VALUE_TYPE_INVALID           = 0;
-const scs_value_type_t SCS_VALUE_TYPE_bool              = 1;
+const scs_value_type_t SCS_VALUE_TYPE_BOOL              = 1;
 const scs_value_type_t SCS_VALUE_TYPE_s32               = 2;
 const scs_value_type_t SCS_VALUE_TYPE_u32               = 3;
 const scs_value_type_t SCS_VALUE_TYPE_u64               = 4;
-const scs_value_type_t SCS_VALUE_TYPE_float             = 5;
-const scs_value_type_t SCS_VALUE_TYPE_double            = 6;
+const scs_value_type_t SCS_VALUE_TYPE_FLOAT             = 5;
+const scs_value_type_t SCS_VALUE_TYPE_DOUBLE            = 6;
 const scs_value_type_t SCS_VALUE_TYPE_fvector           = 7;
 const scs_value_type_t SCS_VALUE_TYPE_dvector           = 8;
 const scs_value_type_t SCS_VALUE_TYPE_euler             = 9;

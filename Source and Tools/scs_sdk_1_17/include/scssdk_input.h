@@ -60,12 +60,12 @@ scs_check_size(scs_input_init_params_v100_t, 20, 40);
  * This function must be provided by the library if it wants to support input API.
  *
  * The engine will call this function with API versions it supports starting from the latest
- * until the function returns SCS_RESULT_ok or error other than SCS_RESULT_unsupported or it
+ * until the function returns SCS_RESULT_OK or error other than SCS_RESULT_UNSUPPORTED or it
  * runs out of supported versions.
  *
  * @param version Version of the API to initialize.
  * @param params Structure with additional initialization data specific to the specified API version.
- * @return SCS_RESULT_ok if version is supported and library was initialized. Error code otherwise.
+ * @return SCS_RESULT_OK if version is supported and library was initialized. Error code otherwise.
  */
 SCSAPI_RESULT   scs_input_init                  (const scs_u32_t version, const scs_input_init_params_t *const params);
 

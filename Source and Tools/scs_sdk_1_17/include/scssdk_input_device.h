@@ -79,8 +79,8 @@ struct scs_input_device_input_t
          * @brief Type of the value provided by this input.
          *
          * Only the following value types are supported:
-         * @li SCS_VALUE_TYPE_bool
-         * @li SCS_VALUE_TYPE_float
+         * @li SCS_VALUE_TYPE_BOOL
+         * @li SCS_VALUE_TYPE_FLOAT
          */
         scs_value_type_t        value_type;
 
@@ -177,7 +177,7 @@ scs_check_size(scs_input_device_t, 32, 56);
  * calling scs_input_shutdown.
  *
  * @param device_info Information about the device. The structure is fully processed during the call.
- * @return SCS_RESULT_ok on successful registration. Error code otherwise.
+ * @return SCS_RESULT_OK on successful registration. Error code otherwise.
  */
 typedef SCSAPI_RESULT_FPTR(scs_input_register_device_t)(const scs_input_device_t *const device_info);
 

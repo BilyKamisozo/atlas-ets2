@@ -180,7 +180,7 @@ SCSAPI_RESULT input_event_callback(scs_input_event_t *const event_info, const sc
 		event_info->value_bool.value = (((device.next_reported_input - AXIS_COUNT) * 2) == device.button_state) ? 1 : 0;
 	}
 	++device.next_reported_input;
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**
@@ -193,7 +193,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	// We currently support only one version.
 
 	if (version != SCS_INPUT_VERSION_1_00) {
-		return SCS_RESULT_unsupported;
+		return SCS_RESULT_UNSUPPORTED;
 	}
 
 	const scs_input_init_params_v100_t *const version_params = static_cast<const scs_input_init_params_v100_t *>(params);
@@ -249,11 +249,11 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	// Setup the device information.
 
 	const scs_input_device_input_t inputs[] = {
-		{"a1", "Analog axis 1", SCS_VALUE_TYPE_float},
-		{"a2", "Analog axis 2", SCS_VALUE_TYPE_float},
-		{"b1", "Button 1", SCS_VALUE_TYPE_bool},
-		{"b2", "Button 2", SCS_VALUE_TYPE_bool},
-		{"b3", "Button 3", SCS_VALUE_TYPE_bool},
+		{"a1", "Analog axis 1", SCS_VALUE_TYPE_FLOAT},
+		{"a2", "Analog axis 2", SCS_VALUE_TYPE_FLOAT},
+		{"b1", "Button 1", SCS_VALUE_TYPE_BOOL},
+		{"b2", "Button 2", SCS_VALUE_TYPE_BOOL},
+		{"b3", "Button 3", SCS_VALUE_TYPE_BOOL},
 	};
 	assert(AXIS_COUNT == 2);
 	assert(BUTTON_COUNT == 3);
@@ -273,7 +273,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	memset(&dummy_device, 0, sizeof(dummy_device));
 	dummy_device.last_movement_time = time(NULL);
 
-	if (version_params->register_device(&device_info) != SCS_RESULT_ok) {
+	if (version_params->register_device(&device_info) != SCS_RESULT_OK) {
 
 		// Registrations created by unsuccessfull initialization are
 		// cleared automatically so we can simply exit.
@@ -282,7 +282,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 		return SCS_RESULT_generic_error;
 	}
 
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**

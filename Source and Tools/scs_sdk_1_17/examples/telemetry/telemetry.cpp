@@ -213,7 +213,7 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				log_line("none");
 				break;
 			}
-			case SCS_VALUE_TYPE_bool: {
+			case SCS_VALUE_TYPE_BOOL: {
 				log_line("bool = %s", current->value.value_bool.value ? "true" : "false");
 				break;
 			}
@@ -233,11 +233,11 @@ void telemetry_print_attributes(const scs_named_value_t *const attributes)
 				log_line("u64 = %" SCS_PF_U64, current->value.value_u64.value);
 				break;
 			}
-			case SCS_VALUE_TYPE_float: {
+			case SCS_VALUE_TYPE_FLOAT: {
 				log_line("float = %f", current->value.value_float.value);
 				break;
 			}
-			case SCS_VALUE_TYPE_double: {
+			case SCS_VALUE_TYPE_DOUBLE: {
 				log_line("double = %f", current->value.value_double.value);
 				break;
 			}
@@ -357,7 +357,7 @@ SCSAPI_VOID telemetry_store_float(const scs_string_t name, const scs_u32_t index
 	// so this callback is only called when a valid value is available.
 
 	assert(value);
-	assert(value->type == SCS_VALUE_TYPE_float);
+	assert(value->type == SCS_VALUE_TYPE_FLOAT);
 	assert(context);
 	*static_cast<float *>(context) = value->value_float.value;
 }
@@ -383,7 +383,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// We currently support only one version.
 
 	if (version != SCS_TELEMETRY_VERSION_1_01) {
-		return SCS_RESULT_unsupported;
+		return SCS_RESULT_UNSUPPORTED;
 	}
 
 	const scs_telemetry_init_params_v101_t *const version_params = static_cast<const scs_telemetry_init_params_v101_t *>(params);
@@ -441,10 +441,10 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// example requires all of them, we can not continue if the registration fails.
 
 	const bool events_registered =
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_frame_start, telemetry_frame_start, NULL) == SCS_RESULT_ok) &&
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_frame_end, telemetry_frame_end, NULL) == SCS_RESULT_ok) &&
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_paused, telemetry_pause, NULL) == SCS_RESULT_ok) &&
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_started, telemetry_pause, NULL) == SCS_RESULT_ok)
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_frame_start, telemetry_frame_start, NULL) == SCS_RESULT_OK) &&
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_frame_end, telemetry_frame_end, NULL) == SCS_RESULT_OK) &&
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_paused, telemetry_pause, NULL) == SCS_RESULT_OK) &&
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_started, telemetry_pause, NULL) == SCS_RESULT_OK)
 	;
 	if (! events_registered) {
 
@@ -470,8 +470,8 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// so the unsupported channels will remain at theirs default value.
 
 	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_world_placement, SCS_U32_NIL, SCS_VALUE_TYPE_euler, SCS_TELEMETRY_CHANNEL_FLAG_no_value, telemetry_store_orientation, &telemetry);
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_speed, SCS_U32_NIL, SCS_VALUE_TYPE_float, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.speed);
-	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_engine_rpm, SCS_U32_NIL, SCS_VALUE_TYPE_float, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.rpm);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_speed, SCS_U32_NIL, SCS_VALUE_TYPE_FLOAT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.speed);
+	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_engine_rpm, SCS_U32_NIL, SCS_VALUE_TYPE_FLOAT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, &telemetry.rpm);
 	version_params->register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_engine_gear, SCS_U32_NIL, SCS_VALUE_TYPE_s32, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_s32, &telemetry.gear);
 
 	// Remember the function we will use for logging.
@@ -488,7 +488,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// Initially the game is paused.
 
 	output_paused = true;
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**

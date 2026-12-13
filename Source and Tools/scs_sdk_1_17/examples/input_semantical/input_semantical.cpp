@@ -37,7 +37,7 @@ SCSAPI_RESULT input_event_callback(scs_input_event_t *const event_info, const sc
 
 	event_info->input_index = 0;
 	event_info->value_bool.value = (time(NULL) & 1);
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**
@@ -50,7 +50,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	// We currently support only one version.
 
 	if (version != SCS_INPUT_VERSION_1_00) {
-		return SCS_RESULT_unsupported;
+		return SCS_RESULT_UNSUPPORTED;
 	}
 
 	const scs_input_init_params_v100_t *const version_params = static_cast<const scs_input_init_params_v100_t *>(params);
@@ -59,7 +59,7 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	// mix as seen in controls.sii. Note that only some inputs are supported this way.
 	// See documentation of SCS_INPUT_DEVICE_TYPE_semantical
 
-	const scs_input_device_input_t input = {"light", "Lights", SCS_VALUE_TYPE_bool};
+	const scs_input_device_input_t input = {"light", "Lights", SCS_VALUE_TYPE_BOOL};
 
 	scs_input_device_t device_info;
 	memset(&device_info, 0, sizeof(device_info));
@@ -71,12 +71,12 @@ SCSAPI_RESULT scs_input_init(const scs_u32_t version, const scs_input_init_param
 	device_info.input_event_callback = input_event_callback;
 	device_info.callback_context = NULL;
 
-	if (version_params->register_device(&device_info) != SCS_RESULT_ok) {
+	if (version_params->register_device(&device_info) != SCS_RESULT_OK) {
 		version_params->common.log(SCS_LOG_TYPE_error, "Unable to register device");
 		return SCS_RESULT_generic_error;
 	}
 
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**

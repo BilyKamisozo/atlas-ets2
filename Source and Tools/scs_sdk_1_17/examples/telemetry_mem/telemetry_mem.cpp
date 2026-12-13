@@ -169,7 +169,7 @@ SCSAPI_VOID telemetry_store_float(const scs_string_t name, const scs_u32_t index
 	scs_float_t *const storage = static_cast<scs_float_t *>(context);
 
 	if (value) {
-		assert(value->type == SCS_VALUE_TYPE_float);
+		assert(value->type == SCS_VALUE_TYPE_FLOAT);
 		*storage = value->value_float.value;
 	}
 	else {
@@ -319,10 +319,10 @@ SCSAPI_VOID telemetry_configuration(const scs_event_t event, const void *const e
 	while (shared_memory->wheel_count > wheel_count) {
 		--shared_memory->wheel_count;
 		shared_memory->wheel_deflections[shared_memory->wheel_count] = 0.0f;
-		unregister_from_channel(SCS_TELEMETRY_TRUCK_CHANNEL_wheel_susp_deflection, shared_memory->wheel_count, SCS_VALUE_TYPE_float);
+		unregister_from_channel(SCS_TELEMETRY_TRUCK_CHANNEL_wheel_susp_deflection, shared_memory->wheel_count, SCS_VALUE_TYPE_FLOAT);
 	}
 	while (shared_memory->wheel_count < wheel_count) {
-		register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_wheel_susp_deflection, shared_memory->wheel_count, SCS_VALUE_TYPE_float, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, (shared_memory->wheel_deflections + shared_memory->wheel_count));
+		register_for_channel(SCS_TELEMETRY_TRUCK_CHANNEL_wheel_susp_deflection, shared_memory->wheel_count, SCS_VALUE_TYPE_FLOAT, SCS_TELEMETRY_CHANNEL_FLAG_none, telemetry_store_float, (shared_memory->wheel_deflections + shared_memory->wheel_count));
 		++shared_memory->wheel_count;
 	}
 }
@@ -337,7 +337,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// We currently support only one version of the API.
 
 	if (version != SCS_TELEMETRY_VERSION_1_00) {
-		return SCS_RESULT_unsupported;
+		return SCS_RESULT_UNSUPPORTED;
 	}
 	const scs_telemetry_init_params_v100_t *const version_params = static_cast<const scs_telemetry_init_params_v100_t *>(params);
 	game_log = version_params->common.log;
@@ -354,7 +354,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 		if (version_params->common.game_version < SCS_TELEMETRY_EUT2_GAME_VERSION_1_03) { // Fixed the wheels.count attribute
 			log_line(SCS_LOG_TYPE_error, "Too old version of the game");
 			game_log = NULL;
-			return SCS_RESULT_unsupported;
+			return SCS_RESULT_UNSUPPORTED;
 		}
 
 		if (version_params->common.game_version < SCS_TELEMETRY_EUT2_GAME_VERSION_1_07) { // Fixed the angular acceleration calculation
@@ -394,9 +394,9 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// example requires all of them, we can not continue if the registration fails.
 
 	const bool events_registered =
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_paused, telemetry_pause, NULL) == SCS_RESULT_ok) &&
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_started, telemetry_pause, NULL) == SCS_RESULT_ok) &&
-		(version_params->register_for_event(SCS_TELEMETRY_EVENT_configuration, telemetry_configuration, NULL) == SCS_RESULT_ok)
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_paused, telemetry_pause, NULL) == SCS_RESULT_OK) &&
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_started, telemetry_pause, NULL) == SCS_RESULT_OK) &&
+		(version_params->register_for_event(SCS_TELEMETRY_EVENT_configuration, telemetry_configuration, NULL) == SCS_RESULT_OK)
 	;
 	if (! events_registered) {
 
@@ -451,7 +451,7 @@ SCSAPI_RESULT scs_telemetry_init(const scs_u32_t version, const scs_telemetry_in
 	// We are done.
 
 	log_line(SCS_LOG_TYPE_message, "Memory telemetry example initialized");
-	return SCS_RESULT_ok;
+	return SCS_RESULT_OK;
 }
 
 /**

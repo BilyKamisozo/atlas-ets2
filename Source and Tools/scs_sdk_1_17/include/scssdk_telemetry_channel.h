@@ -79,7 +79,7 @@ typedef SCSAPI_VOID_FPTR(scs_telemetry_channel_callback_t)(const scs_string_t na
  * @param flags Flags controlling delivery of the channel.
  * @param callback Callback to register.
  * @param context Context value passed to the callback.
- * @return SCS_RESULT_ok on successful registration. Error code otherwise.
+ * @return SCS_RESULT_OK on successful registration. Error code otherwise.
  */
 typedef SCSAPI_RESULT_FPTR(scs_telemetry_register_for_channel_t)(const scs_string_t name, const scs_u32_t index, const scs_value_type_t type, const scs_u32_t flags, const scs_telemetry_channel_callback_t callback, const scs_context_t context);
 
@@ -93,7 +93,7 @@ typedef SCSAPI_RESULT_FPTR(scs_telemetry_register_for_channel_t)(const scs_strin
  * @param name Name of channel to register from.
  * @param index Index of entry for array-like channels. Set to SCS_U32_NIL for normal channels.
  * @param type Type of value to unregister from.
- * @return SCS_RESULT_ok on successful unregistration. Error code otherwise.
+ * @return SCS_RESULT_OK on successful unregistration. Error code otherwise.
  */
 typedef SCSAPI_RESULT_FPTR(scs_telemetry_unregister_from_channel_t)(const scs_string_t name, const scs_u32_t index, const scs_value_type_t type);
 
