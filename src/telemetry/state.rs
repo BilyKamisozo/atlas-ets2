@@ -3,6 +3,7 @@
 
 use crate::sdk::value::{DPlacement, FVec3};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 #[derive(Default)]
 pub struct TruckState {
@@ -33,3 +34,7 @@ pub static TRUCK: Mutex<TruckState> = Mutex::new(TruckState {
     effective_steering: 0.0,
     engine_gear: 0,
 });
+
+/// `true` tant que la simulation tourne ; `false` en pause, menu ou chargement.
+/// Mis à jour par le callback d'événements, lu par le diagnostic puis le futur correcteur.
+pub static IN_GAME: AtomicBool = AtomicBool::new(false);

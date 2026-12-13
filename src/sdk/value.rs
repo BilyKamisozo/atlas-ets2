@@ -35,8 +35,8 @@ pub struct FVec3 {
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct DPlacement {
-    pub position: [f64; 3],
-    pub orientation: [f64; 3],
+    pub position: [f32; 3],
+    pub orientation: [f32; 3],
 }
 
 /// Représentation compatible avec `scs_value_t` de `scssdk_value.h`.
@@ -82,4 +82,4 @@ impl ScsValue {
 // Vérification à la compilation de la taille imposée par scssdk_value.h.
 const _: [(); 48] = [(); core::mem::size_of::<ScsValue>()];
 const _: [(); 12] = [(); core::mem::size_of::<FVec3>()];
-const _: [(); 48] = [(); core::mem::size_of::<DPlacement>()];
+const _: [(); 24] = [(); core::mem::size_of::<DPlacement>()];

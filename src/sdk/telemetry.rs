@@ -115,3 +115,8 @@ pub const SCS_TELEMETRY_CHANNEL_FLAG_NONE: ScsU32 = 0x0000_0000;
 pub const SCS_TELEMETRY_CHANNEL_FLAG_EACH_FRAME: ScsU32 = 0x0000_0001;
 /// Drapeau C `SCS_TELEMETRY_CHANNEL_FLAG_no_value` (`scssdk_telemetry_channel.h`).
 pub const SCS_TELEMETRY_CHANNEL_FLAG_NO_VALUE: ScsU32 = 0x0000_0002;
+
+/// Événement C `SCS_TELEMETRY_EVENT_paused` : jeu mis en pause (menu, Échap…).
+pub const SCS_TELEMETRY_EVENT_PAUSED: ScsEvent = 3;
+/// Événement C `SCS_TELEMETRY_EVENT_started` : la simulation reprend.
+pub const SCS_TELEMETRY_EVENT_STARTED: ScsEvent = 4;

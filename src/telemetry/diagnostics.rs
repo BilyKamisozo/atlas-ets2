@@ -6,6 +6,7 @@
 use crate::log::log;
 use super::state::TRUCK;
 use std::time::Duration;
+use crate::telemetry::IN_GAME;
 
 /// Intervalle entre deux lignes de diagnostic.
 const PERIODE: Duration = Duration::from_secs(1);
@@ -24,6 +25,11 @@ fn loop_diagnostic() {
     let mut compteur: u32 = 0;
     loop {
         std::thread::sleep(PERIODE);
+
+        // Pas de diagnostic pendant la pause : les données n'évoluent pas.
+        if !IN_GAME.load(std::sync::atomic::Ordering::Relaxed) {
+            continue;
+        }
 
         let Ok(truck) = TRUCK.lock() else {
             // Un mutex empoisonné ne doit pas tuer le diagnostic.

@@ -8,6 +8,11 @@ use crate::sdk::*;
 use super::state::TRUCK;
 use std::ffi::CString;
 
+use std::sync::atomic::{AtomicU32, Ordering};
+
+/// Compteur de débogage pour loguer périodiquement le placement brut.
+static COUNT_PLACEMENT: AtomicU32 = AtomicU32::new(0);
+
 /// Callback pour `truck.speed`: stocke seulement la valeur courante,
 /// sans formater de chaîne à chaque mise à jour du jeu.
 unsafe extern "system" fn on_speed(
@@ -33,6 +38,13 @@ unsafe extern "system" fn on_world_placement(
 ) {
     if value.is_null() { return; }
     let p = unsafe { (*value).as_dplacement() };
+    // Débogage temporaire : une valeur brute sur 50, avec toutes les
+    // composantes, pour vérifier où se trouve réellement le heading.
+    let n = COUNT_PLACEMENT.fetch_add(1, Ordering::Relaxed);
+    if n % 50 == 0 {
+        log(&format!("placement brut: pos=({:?}) orient=({:?})",
+                     p.position, p.orientation));
+    }
     if let Ok(mut truck) = TRUCK.lock() {
         truck.world_placement = Some(p);
     }
