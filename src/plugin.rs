@@ -20,6 +20,8 @@ pub unsafe extern "system" fn scs_telemetry_init(
     let params = unsafe { &*params };
     log::set_game_log(params.common.log);
     crate::telemetry::channels::register_all(params.register_for_channel);
+    crate::telemetry::diagnostics::demarrer();
+    log::log("Diagnostic démarré.");
     log::log("scs_telemetry_init(): initialisation ATLAS terminée.");
     SCS_RESULT_OK
 }

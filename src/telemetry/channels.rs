@@ -27,6 +27,75 @@ unsafe extern "system" fn on_speed(
     }
 }
 
+/// Callback pour "truck.world.placement" (dplacement).
+unsafe extern "system" fn on_world_placement(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    let p = unsafe { (*value).as_dplacement() };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.world_placement = Some(p);
+    }
+}
+
+/// Callback pour "truck.local.velocity.linear" (fvector).
+unsafe extern "system" fn on_local_velocity(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    let v = unsafe { (*value).as_fvec3() };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.local_linear_velocity = Some(v);
+    }
+}
+
+/// Callback pour "truck.local.acceleration.angular" (fvector).
+unsafe extern "system" fn on_angular_acceleration(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    let v = unsafe { (*value).as_fvec3() };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.local_angular_acceleration = Some(v);
+    }
+}
+
+/// Callback pour "truck.input.steering" (float).
+unsafe extern "system" fn on_input_steering(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    let v = unsafe { (*value).as_f32() };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.input_steering = v;
+    }
+}
+
+/// Callback pour "truck.effective.steering" (float).
+unsafe extern "system" fn on_effective_steering(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    let v = unsafe { (*value).as_f32() };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.effective_steering = v;
+    }
+}
+
+/// Callback pour "truck.engine.gear" (s32).
+unsafe extern "system" fn on_engine_gear(
+    _name: ScsString, _index: ScsU32, value: *const ScsValue, _context: ScsContext,
+) {
+    if value.is_null() { return; }
+    // s32 = 4 octets signés au même offset que le float dans l'union.
+    let v = unsafe { i32::from_ne_bytes([
+        (*value).octet(0), (*value).octet(1), (*value).octet(2), (*value).octet(3),
+    ]) };
+    if let Ok(mut truck) = TRUCK.lock() {
+        truck.engine_gear = v;
+    }
+}
+
 /// Inscrit un canal sous son nom C. Retourne le code de résultat du SDK.
 fn register_channel(
     register: unsafe extern "system" fn(
@@ -65,11 +134,17 @@ pub fn register_all(register: ScsTelemetryRegisterForChannel) {
         log("Fonction register_for_channel absente des paramètres du SDK.");
         return;
     };
-    let result = register_channel(
-        register,
-        "truck.speed",
-        SCS_VALUE_TYPE_FLOAT,
-        Some(on_speed),
-    );
-    log(&format!("enregistrement truck.speed -> code {result}"));
+    let channels: &[(&str, ScsValueType, ScsTelemetryChannelCallback)] = &[
+        ("truck.speed", SCS_VALUE_TYPE_FLOAT, Some(on_speed)),
+        ("truck.world.placement", SCS_VALUE_TYPE_DPLACEMENT, Some(on_world_placement)),
+        ("truck.local.velocity.linear", SCS_VALUE_TYPE_FVECTOR, Some(on_local_velocity)),
+        ("truck.local.acceleration.angular", SCS_VALUE_TYPE_FVECTOR, Some(on_angular_acceleration)),
+        ("truck.input.steering", SCS_VALUE_TYPE_FLOAT, Some(on_input_steering)),
+        ("truck.effective.steering", SCS_VALUE_TYPE_FLOAT, Some(on_effective_steering)),
+        ("truck.engine.gear", SCS_VALUE_TYPE_S32, Some(on_engine_gear)),
+    ];
+    for (name, value_type, callback) in channels {
+        let result = register_channel(register, name, *value_type, *callback);
+        log(&format!("Enregistrement {name} -> code {result}"));
+    }
 }
