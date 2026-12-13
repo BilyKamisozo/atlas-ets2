@@ -1,6 +1,8 @@
 //! État partagé du camion, mis à jour par les callbacks de télémétrie.
 //! Les callbacks écrivent ici ; la future logique de conduite lira ici.
 
+/// À noter, braquer à gauche (input.steering négatif) fait diminuer le heading, et à droite l'augmente !
+
 use crate::sdk::value::{DPlacement, FVec3};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};

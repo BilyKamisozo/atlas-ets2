@@ -31,11 +31,11 @@ pub struct FVec3 {
 }
 
 /// Position + orientation — correspond à `scs_dplacement_t` :
-/// position en 3 × f64, orientation (heading, pitch, roll) en 3 × f64.
+/// position en 3 × f64, orientation (heading, pitch, roll) en 3 × f32.
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct DPlacement {
-    pub position: [f32; 3],
+    pub position: [f64; 3],
     pub orientation: [f32; 3],
 }
 
@@ -82,4 +82,4 @@ impl ScsValue {
 // Vérification à la compilation de la taille imposée par scssdk_value.h.
 const _: [(); 48] = [(); core::mem::size_of::<ScsValue>()];
 const _: [(); 12] = [(); core::mem::size_of::<FVec3>()];
-const _: [(); 24] = [(); core::mem::size_of::<DPlacement>()];
+const _: [(); 40] = [(); core::mem::size_of::<DPlacement>()];
