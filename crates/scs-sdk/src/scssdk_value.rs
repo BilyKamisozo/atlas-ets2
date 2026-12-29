@@ -1,4 +1,6 @@
 //! `scssdk_value.h` (SDK SCS 1.17).
+//!
+//! (@brief) Structures representing varying type values in the SDK.
 
 #![allow(non_camel_case_types, non_upper_case_globals, non_snake_case)]
 

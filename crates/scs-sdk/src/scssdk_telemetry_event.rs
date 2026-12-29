@@ -1,9 +1,12 @@
 //! `scssdk_telemetry_event.h` (SDK SCS 1.17).
+//!
+//! (@brief) Telemetry SDK - events.
 
 #![allow(non_camel_case_types, non_upper_case_globals, non_snake_case)]
 
 use crate::scssdk::*;
 use crate::scssdk_value::{scs_name_value_t, scs_value_type_t};
+
 
 pub type scs_event_t = scs_u32_t;
 

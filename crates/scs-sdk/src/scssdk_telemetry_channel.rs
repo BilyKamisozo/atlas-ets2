@@ -1,9 +1,12 @@
 //! `scssdk_telemetry_channel.h` (SDK SCS 1.17).
+//!
+//! (@brief) Telemetry SDK - channels.
 
 #![allow(non_camel_case_types, non_upper_case_globals, non_snake_case)]
 
 use crate::scssdk::*;
 use crate::scssdk_value::*;
+
 
 /**
  * (@name) Telemetry channel flags.
