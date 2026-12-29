@@ -5,22 +5,22 @@
 use crate::scssdk::*;
 
 
-pub type scs_value_type = scs_u32_t;
-pub const SCS_VALUE_TYPE_INVALID: scs_value_type = 0;
-pub const SCS_VALUE_TYPE_bool: scs_value_type = 1;
-pub const SCS_VALUE_TYPE_s32: scs_value_type = 2;
-pub const SCS_VALUE_TYPE_u32: scs_value_type = 3;
-pub const SCS_VALUE_TYPE_u64: scs_value_type = 4;
-pub const SCS_VALUE_TYPE_float: scs_value_type = 5;
-pub const SCS_VALUE_TYPE_double: scs_value_type = 6;
-pub const SCS_VALUE_TYPE_fvector: scs_value_type = 7;
-pub const SCS_VALUE_TYPE_dvector: scs_value_type = 8;
-pub const SCS_VALUE_TYPE_euler: scs_value_type = 9;
-pub const SCS_VALUE_TYPE_fplacement: scs_value_type = 10;
-pub const SCS_VALUE_TYPE_dplacement: scs_value_type = 11;
-pub const SCS_VALUE_TYPE_string: scs_value_type = 12;
-pub const SCS_VALUE_TYPE_s64: scs_value_type = 13;
-pub const SCS_VALUE_TYPE_LAST: scs_value_type = SCS_VALUE_TYPE_s64;
+pub type scs_value_type_t = scs_u32_t;
+pub const SCS_VALUE_TYPE_INVALID: scs_value_type_t = 0;
+pub const SCS_VALUE_TYPE_bool: scs_value_type_t = 1;
+pub const SCS_VALUE_TYPE_s32: scs_value_type_t = 2;
+pub const SCS_VALUE_TYPE_u32: scs_value_type_t = 3;
+pub const SCS_VALUE_TYPE_u64: scs_value_type_t = 4;
+pub const SCS_VALUE_TYPE_float: scs_value_type_t = 5;
+pub const SCS_VALUE_TYPE_double: scs_value_type_t = 6;
+pub const SCS_VALUE_TYPE_fvector: scs_value_type_t = 7;
+pub const SCS_VALUE_TYPE_dvector: scs_value_type_t = 8;
+pub const SCS_VALUE_TYPE_euler: scs_value_type_t = 9;
+pub const SCS_VALUE_TYPE_fplacement: scs_value_type_t = 10;
+pub const SCS_VALUE_TYPE_dplacement: scs_value_type_t = 11;
+pub const SCS_VALUE_TYPE_string: scs_value_type_t = 12;
+pub const SCS_VALUE_TYPE_s64: scs_value_type_t = 13;
+pub const SCS_VALUE_TYPE_LAST: scs_value_type_t = SCS_VALUE_TYPE_s64;
 
 
 /**
@@ -176,7 +176,7 @@ pub struct scs_value_t{
     /**
      * @brief Type of the value.
      */
-    pub type_: scs_value_type,
+    pub type_: scs_value_type_t,
 
     /**
      * @brief Explicit alignment for the union.
@@ -188,7 +188,6 @@ pub struct scs_value_t{
      */
     pub union: scs_value_union_t
 }
-
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub union scs_value_union_t {
@@ -206,7 +205,6 @@ pub union scs_value_union_t {
     pub value_dplacement: scs_value_dplacement_t,
     pub value_string: scs_value_string_t
 }
-
 scs_check_size!(scs_value_s32_t, 4, 4);
 scs_check_size!(scs_value_u32_t, 4, 4);
 scs_check_size!(scs_value_u64_t, 8, 8);
@@ -251,5 +249,4 @@ pub struct scs_name_value_t {
      */
     pub value: scs_value_t
 }
-
 scs_check_size!(scs_name_value_t, 56, 64);

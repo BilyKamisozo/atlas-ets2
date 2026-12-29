@@ -105,7 +105,7 @@ pub const fn SCS_GET_MINOR_VERSION(version: scs_u32_t) -> scs_u32_t {version & 0
  * (@param type) Type of message. Controls generated prefixes and colors in console.
  * (@param message) Message to log.
  */
-pub type scs_log_t = unsafe extern "system" fn(type_: scs_log_type_t, message: scs_string_t);
+pub type scs_log_t = unsafe extern "system" fn (type_: scs_log_type_t, message: scs_string_t);
 
 // Common initialization structures.
 
@@ -114,7 +114,8 @@ pub type scs_log_t = unsafe extern "system" fn(type_: scs_log_type_t, message: s
  * by the SDK.
  */
 #[repr(C)]
-struct scs_sdk_init_params_v100_t {
+#[derive(Copy, Clone)]
+pub struct scs_sdk_init_params_v100_t {
     /**
      * (@brief) Name of the game for display purposes.
      *
@@ -165,6 +166,4 @@ struct scs_sdk_init_params_v100_t {
      */
     pub log: scs_log_t,
 }
-
 scs_check_size!(scs_sdk_init_params_v100_t, 16, 32);
-
